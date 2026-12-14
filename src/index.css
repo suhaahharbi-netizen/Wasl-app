@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-wasl-canvas: #f7f9f7;
+  --color-wasl-surface: #ffffff;
+  --color-wasl-sage-soft: #eef3ef;
+  --color-wasl-sage-tint: #b8cbbf;
+  --color-wasl-border: #d5e0d8;
+  --color-wasl-sand: #d8c6b8;
+  --color-wasl-green: #2e5d44;
+  --color-wasl-green-hover: #224733;
+  --color-wasl-green-deep: #183526;
+  --color-wasl-ink: #17241d;
+  --color-wasl-muted: #55665c;
+  --color-wasl-terracotta: #c44d2b;
+  --color-wasl-amber: #a86416;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-wasl-canvas);
+    color: var(--color-wasl-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Tactile press visual feedback & ripple wave */
+.wasl-pressable {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 150ms ease;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.wasl-pressable:active {
+  transform: scale(0.968) translateY(1px);
+}
+
+.wasl-card-press {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.wasl-card-press:hover {
+  transform: translateY(-2px);
+}
+
+.wasl-card-press:active {
+  transform: scale(0.985) translateY(1px);
+}
+
+.wasl-ripple-wave {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  animation: wasl-ripple-expand 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes wasl-ripple-expand {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes wasl-pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.wasl-pop-in {
+  animation: wasl-pop-in 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .wasl-pressable,
+  .wasl-card-press,
+  .wasl-ripple-wave,
+  .wasl-pop-in {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

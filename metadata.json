@@ -1,0 +1,8 @@
+{
+  "name": "منصة وصل | Wasl",
+  "description": "منصة وصل للتبرع بالملابس — واجهة متجاوبة تجمع بين نموذج المتبرع، نموذج المستفيد، ولوحة تحكم المشرف بهوية بصرية خضراء.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
